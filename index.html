@@ -256,11 +256,12 @@
                     <button type="button" onclick="goHomeConfirmed()" class="min-h-[52px] px-3 py-1.5 rounded-xl bg-gray-100 active:bg-gray-200 text-gray-700 font-bold text-xs flex items-center gap-1">
                         <span>← 返回首頁</span>
                     </button>
-                    <span class="text-xs font-black text-violet-700 bg-violet-100 px-2.5 py-1 rounded-full">
-                        行前準備・兩步驟出發
+                    <span id="setup-step-badge" class="text-xs font-black text-violet-700 bg-violet-100 px-2.5 py-1 rounded-full">
+                        步驟 1／2・先選守護者
                     </span>
                 </div>
 
+            <div id="setup-page-1">
                 <!-- 步驟 ①：4 位守護者角色選擇（靜態預先渲染，確保任何瀏覽器都立即可見可點） -->
                 <div class="mb-4 text-left">
                     <div class="text-xs sm:text-sm font-black text-gray-800 mb-2 flex items-center justify-between">
@@ -268,49 +269,37 @@
                         <span id="selected-char-badge" class="text-violet-700 bg-violet-50 border border-violet-200 px-2 py-0.5 rounded-full text-sm font-bold">🏠 社區巡守員</span>
                     </div>
                     <div id="character-grid" class="grid grid-cols-2 gap-2">
-                        <button type="button" data-char-id="neighbor" onclick="selectCharacter('neighbor')" class="char-option-btn rounded-2xl p-2.5 border-2 border-violet-500 bg-violet-50 shadow-2xs transition-all text-left flex items-center gap-2 min-h-[88px]">
-                            <div class="w-10 h-10 rounded-xl bg-violet-200/80 flex items-center justify-center text-xl shrink-0">🏠</div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="font-black text-gray-900 text-xs sm:text-sm truncate">社區巡守員</span>
-                                    <span class="char-check text-violet-600 text-xs font-black">✔</span>
-                                </div>
-                                <p class="text-sm text-gray-600 leading-snug break-words">溫暖關懷巷弄鄰里，留意異常並及時通報求助</p>
-                            </div>
+                        <button type="button" data-char-id="neighbor" onclick="selectCharacter('neighbor')" class="char-option-btn rounded-2xl p-3 border-2 border-violet-500 bg-violet-50 shadow-2xs transition-all flex flex-col items-center justify-center gap-1.5 text-center relative min-h-[88px]">
+                            <div class="w-14 h-14 rounded-2xl bg-violet-200/80 flex items-center justify-center text-3xl shrink-0">🏠</div>
+                            <span class="font-black text-gray-900 text-base leading-tight">社區巡守員</span>
+                            <span class="char-check text-violet-600 text-sm font-black absolute top-2 right-2.5">✔</span>
                         </button>
-                        <button type="button" data-char-id="social_worker" onclick="selectCharacter('social_worker')" class="char-option-btn rounded-2xl p-2.5 border-2 border-gray-200 bg-white active:border-violet-400 transition-all text-left flex items-center gap-2 min-h-[88px]">
-                            <div class="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-xl shrink-0">💝</div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="font-black text-gray-900 text-xs sm:text-sm truncate">溫暖社工師</span>
-                                    <span class="char-check hidden text-violet-600 text-xs font-black">✔</span>
-                                </div>
-                                <p class="text-sm text-gray-600 leading-snug break-words">溫暖陪伴，傾聽同理受暴者，精通保護專線與資源連結</p>
-                            </div>
+                        <button type="button" data-char-id="social_worker" onclick="selectCharacter('social_worker')" class="char-option-btn rounded-2xl p-3 border-2 border-gray-200 bg-white active:border-violet-400 transition-all flex flex-col items-center justify-center gap-1.5 text-center relative min-h-[88px]">
+                            <div class="w-14 h-14 rounded-2xl bg-gray-100 flex items-center justify-center text-3xl shrink-0">💝</div>
+                            <span class="font-black text-gray-900 text-base leading-tight">溫暖社工師</span>
+                            <span class="char-check hidden text-violet-600 text-sm font-black absolute top-2 right-2.5">✔</span>
                         </button>
-                        <button type="button" data-char-id="student" onclick="selectCharacter('student')" class="char-option-btn rounded-2xl p-2.5 border-2 border-gray-200 bg-white active:border-violet-400 transition-all text-left flex items-center gap-2 min-h-[88px]">
-                            <div class="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-xl shrink-0">🎒</div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="font-black text-gray-900 text-xs sm:text-sm truncate">校園輔導員</span>
-                                    <span class="char-check hidden text-violet-600 text-xs font-black">✔</span>
-                                </div>
-                                <p class="text-sm text-gray-600 leading-snug break-words">尊重身體界線，守護兒少與校園安全</p>
-                            </div>
+                        <button type="button" data-char-id="student" onclick="selectCharacter('student')" class="char-option-btn rounded-2xl p-3 border-2 border-gray-200 bg-white active:border-violet-400 transition-all flex flex-col items-center justify-center gap-1.5 text-center relative min-h-[88px]">
+                            <div class="w-14 h-14 rounded-2xl bg-gray-100 flex items-center justify-center text-3xl shrink-0">🎒</div>
+                            <span class="font-black text-gray-900 text-base leading-tight">校園輔導員</span>
+                            <span class="char-check hidden text-violet-600 text-sm font-black absolute top-2 right-2.5">✔</span>
                         </button>
-                        <button type="button" data-char-id="elder" onclick="selectCharacter('elder')" class="char-option-btn rounded-2xl p-2.5 border-2 border-gray-200 bg-white active:border-violet-400 transition-all text-left flex items-center gap-2 min-h-[88px]">
-                            <div class="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-xl shrink-0">🛡️</div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="font-black text-gray-900 text-xs sm:text-sm truncate">數位守護者</span>
-                                    <span class="char-check hidden text-violet-600 text-xs font-black">✔</span>
-                                </div>
-                                <p class="text-sm text-gray-600 leading-snug break-words">防範網路誘拐與數位暴力，守護隱私安全</p>
-                            </div>
+                        <button type="button" data-char-id="elder" onclick="selectCharacter('elder')" class="char-option-btn rounded-2xl p-3 border-2 border-gray-200 bg-white active:border-violet-400 transition-all flex flex-col items-center justify-center gap-1.5 text-center relative min-h-[88px]">
+                            <div class="w-14 h-14 rounded-2xl bg-gray-100 flex items-center justify-center text-3xl shrink-0">🛡️</div>
+                            <span class="font-black text-gray-900 text-base leading-tight">數位守護者</span>
+                            <span class="char-check hidden text-violet-600 text-sm font-black absolute top-2 right-2.5">✔</span>
                         </button>
                     </div>
                 </div>
 
+                <button type="button" onclick="setupGoPage(2)" class="cta-btn w-full mt-1 py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-purple-500 text-white font-black text-lg tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-violet-500/25">
+                    <span>下一步：選擇題型 ➡</span>
+                </button>
+            </div>
+            <div id="setup-page-2" class="hidden">
+                <button type="button" onclick="setupGoPage(1)" class="min-h-[52px] px-4 py-2 mb-3 rounded-xl bg-violet-100 active:bg-violet-200 text-violet-900 font-black text-sm flex items-center gap-1.5">
+                    <span>⬅ 上一步：重新選守護者</span>
+                </button>
                 <!-- 步驟 ②：五大防暴題型選擇（每型 20 題庫・隨機抽 10 題，靜態渲染確保立即可見） -->
                 <div class="mb-4 text-left">
                     <div class="text-xs sm:text-sm font-black text-gray-800 mb-2 flex items-center justify-between gap-1">
@@ -395,12 +384,13 @@
                     <span>🎮 開始冒險（隨機抽 10 題）</span>
                 </button>
             </div>
+            </div>
         </section>
 
         <!-- ==================== 畫面 3：社區情境冒險關卡 ==================== -->
         <section id="screen-game" class="hidden animate-fade-in">
             <!-- 關卡進度條 -->
-            <div class="bg-white/95 rounded-2xl p-3 mb-3 border border-violet-200/80 shadow-2xs">
+            <div class="bg-white/95 rounded-2xl p-2.5 mb-2 border border-violet-200/80 shadow-2xs">
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                     <div class="flex items-center gap-2 min-w-0">
                         <span id="player-badge-avatar" class="text-lg bg-violet-100 w-8 h-8 rounded-xl flex items-center justify-center shrink-0">🏠</span>
@@ -422,7 +412,7 @@
             <div class="warm-card rounded-3xl p-4 sm:p-6">
                 <!-- 地點與標題橫幅 -->
                 <div class="rounded-2xl p-3.5 mb-3.5 flex items-center gap-3 bg-gradient-to-r from-violet-50 to-purple-50 border border-violet-200/70">
-                    <div id="scene-illustration" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white shadow-2xs flex items-center justify-center text-3xl sm:text-4xl shrink-0 border border-violet-100">
+                    <div id="scene-illustration" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white shadow-2xs flex items-center justify-center text-3xl sm:text-4xl shrink-0 border border-violet-100">
                         🧸
                     </div>
                     <div class="min-w-0 flex-1">
@@ -4016,6 +4006,16 @@
             return copy.slice(0, 10);
         }
 
+        function setupGoPage(n) {
+            const p1 = document.getElementById('setup-page-1');
+            const p2 = document.getElementById('setup-page-2');
+            if (p1) p1.classList.toggle('hidden', n !== 1);
+            if (p2) p2.classList.toggle('hidden', n !== 2);
+            const badge = document.getElementById('setup-step-badge');
+            if (badge) badge.textContent = n === 1 ? '步驟 1／2・先選守護者' : '步驟 2／2・再選題型';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function selectCharacter(charId) {
             triggerHaptic('light');
             playTone('click');
@@ -4086,7 +4086,7 @@
             playTone('click');
             document.getElementById('header-score-pill').classList.add('hidden');
             updateSelectionUI();
-            switchScreen('screen-setup');
+            setupGoPage(1); switchScreen('screen-setup');
         }
 
         function startGame() {
