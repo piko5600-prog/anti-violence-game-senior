@@ -307,74 +307,54 @@
                         <span id="selected-category-badge" class="text-violet-800 bg-violet-50 border border-violet-200 px-2 py-0.5 rounded-full text-sm font-bold truncate">💔 親密關係暴力</span>
                     </div>
                     <div id="category-grid" class="grid grid-cols-1 gap-2">
-                        <button type="button" data-cat-id="ipv" onclick="selectCategory('ipv')" class="cat-option-btn w-full rounded-2xl px-3.5 py-2.5 border-2 border-violet-600 bg-violet-50 text-violet-950 shadow-2xs transition-all text-left flex items-center justify-between gap-2 min-h-[54px]">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <span class="text-xl shrink-0">💔</span>
-                                <div class="min-w-0">
-                                    <div class="font-black text-sm text-gray-900 truncate">親密關係暴力</div>
-                                    <div class="text-sm text-violet-800 font-medium">肢體、精神控制、經濟暴力與保護令</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white border border-violet-200 text-violet-800">20題庫・隨機10題</span>
+                        <button type="button" data-cat-id="ipv" onclick="selectCategory('ipv')" class="cat-option-btn w-full rounded-2xl px-4 py-3 border-2 border-violet-600 bg-violet-50 text-violet-950 shadow-2xs transition-all text-left flex flex-col items-stretch gap-1.5 min-h-[132px]">
+                            <div class="flex items-center gap-2 w-full">
+                                <span class="text-2xl shrink-0">💔</span>
+                                <span class="font-black text-base text-gray-900 flex-1 leading-snug">親密關係暴力</span>
                                 <span class="cat-check text-violet-700 text-sm font-black">✔</span>
                             </div>
+                            <div class="text-sm text-gray-700 font-medium leading-snug">肢體、精神控制、經濟暴力與保護令</div>
+                            <div class="mt-auto"><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white border border-violet-200 text-violet-800">20題庫・隨機10題</span></div>
                         </button>
 
-                        <button type="button" data-cat-id="child" onclick="selectCategory('child')" class="cat-option-btn w-full rounded-2xl px-3.5 py-2.5 border-2 border-gray-200 bg-white text-gray-800 active:border-violet-400 transition-all text-left flex items-center justify-between gap-2 min-h-[54px]">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <span class="text-xl shrink-0">🧸</span>
-                                <div class="min-w-0">
-                                    <div class="font-black text-sm text-gray-900 truncate">兒少保護及性剝削</div>
-                                    <div class="text-sm text-gray-700 font-medium">身體界線、疏忽虐待與網路性剝削防範</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">20題庫・隨機10題</span>
+                        <button type="button" data-cat-id="child" onclick="selectCategory('child')" class="cat-option-btn w-full rounded-2xl px-4 py-3 border-2 border-gray-200 bg-white text-gray-800 active:border-violet-400 transition-all text-left flex flex-col items-stretch gap-1.5 min-h-[132px]">
+                            <div class="flex items-center gap-2 w-full">
+                                <span class="text-2xl shrink-0">🧸</span>
+                                <span class="font-black text-base text-gray-900 flex-1 leading-snug">兒少保護及性剝削</span>
                                 <span class="cat-check hidden text-violet-700 text-sm font-black">✔</span>
                             </div>
+                            <div class="text-sm text-gray-700 font-medium leading-snug">身體界線、疏忽虐待與網路性剝削防範</div>
+                            <div class="mt-auto"><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">20題庫・隨機10題</span></div>
                         </button>
 
-                        <button type="button" data-cat-id="elder" onclick="selectCategory('elder')" class="cat-option-btn w-full rounded-2xl px-3.5 py-2.5 border-2 border-gray-200 bg-white text-gray-800 active:border-violet-400 transition-all text-left flex items-center justify-between gap-2 min-h-[54px]">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <span class="text-xl shrink-0">🍵</span>
-                                <div class="min-w-0">
-                                    <div class="font-black text-sm text-gray-900 truncate">老人保護</div>
-                                    <div class="text-sm text-gray-700 font-medium">長輩疏忽照顧、財務剝削與長照支持</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">20題庫・隨機10題</span>
+                        <button type="button" data-cat-id="elder" onclick="selectCategory('elder')" class="cat-option-btn w-full rounded-2xl px-4 py-3 border-2 border-gray-200 bg-white text-gray-800 active:border-violet-400 transition-all text-left flex flex-col items-stretch gap-1.5 min-h-[132px]">
+                            <div class="flex items-center gap-2 w-full">
+                                <span class="text-2xl shrink-0">🍵</span>
+                                <span class="font-black text-base text-gray-900 flex-1 leading-snug">老人保護</span>
                                 <span class="cat-check hidden text-violet-700 text-sm font-black">✔</span>
                             </div>
+                            <div class="text-sm text-gray-700 font-medium leading-snug">長輩疏忽照顧、財務剝削與長照支持</div>
+                            <div class="mt-auto"><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">20題庫・隨機10題</span></div>
                         </button>
 
-                        <button type="button" data-cat-id="tfgbv" onclick="selectCategory('tfgbv')" class="cat-option-btn w-full rounded-2xl px-3.5 py-2.5 border-2 border-gray-200 bg-white text-gray-800 active:border-violet-400 transition-all text-left flex items-center justify-between gap-2 min-h-[54px]">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <span class="text-xl shrink-0">📱</span>
-                                <div class="min-w-0">
-                                    <div class="font-black text-sm text-gray-900 truncate">數位性別暴力</div>
-                                    <div class="text-sm text-gray-700 font-medium">私密影像外流、AI換臉威脅與數位隱私</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">20題庫・隨機10題</span>
+                        <button type="button" data-cat-id="tfgbv" onclick="selectCategory('tfgbv')" class="cat-option-btn w-full rounded-2xl px-4 py-3 border-2 border-gray-200 bg-white text-gray-800 active:border-violet-400 transition-all text-left flex flex-col items-stretch gap-1.5 min-h-[132px]">
+                            <div class="flex items-center gap-2 w-full">
+                                <span class="text-2xl shrink-0">📱</span>
+                                <span class="font-black text-base text-gray-900 flex-1 leading-snug">數位性別暴力</span>
                                 <span class="cat-check hidden text-violet-700 text-sm font-black">✔</span>
                             </div>
+                            <div class="text-sm text-gray-700 font-medium leading-snug">私密影像外流、AI換臉威脅與數位隱私</div>
+                            <div class="mt-auto"><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">20題庫・隨機10題</span></div>
                         </button>
 
-                        <button type="button" data-cat-id="sh_sa" onclick="selectCategory('sh_sa')" class="cat-option-btn w-full rounded-2xl px-3.5 py-2.5 border-2 border-gray-200 bg-white text-gray-800 active:border-violet-400 transition-all text-left flex items-center justify-between gap-2 min-h-[54px]">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <span class="text-xl shrink-0">🛡️</span>
-                                <div class="min-w-0">
-                                    <div class="font-black text-sm text-gray-900 truncate">性侵害及性騷擾防治</div>
-                                    <div class="text-sm text-gray-700 font-medium">積極同意原則、跟騷防制與不檢討被害人</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">20題庫・隨機10題</span>
+                        <button type="button" data-cat-id="sh_sa" onclick="selectCategory('sh_sa')" class="cat-option-btn w-full rounded-2xl px-4 py-3 border-2 border-gray-200 bg-white text-gray-800 active:border-violet-400 transition-all text-left flex flex-col items-stretch gap-1.5 min-h-[132px]">
+                            <div class="flex items-center gap-2 w-full">
+                                <span class="text-2xl shrink-0">🛡️</span>
+                                <span class="font-black text-base text-gray-900 flex-1 leading-snug">性侵害及性騷擾防治</span>
                                 <span class="cat-check hidden text-violet-700 text-sm font-black">✔</span>
                             </div>
+                            <div class="text-sm text-gray-700 font-medium leading-snug">積極同意原則、跟騷防制與不檢討被害人</div>
+                            <div class="mt-auto"><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">20題庫・隨機10題</span></div>
                         </button>
                     </div>
                 </div>
