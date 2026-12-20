@@ -21,7 +21,7 @@
     <link id="pwa-manifest-link" rel="manifest" href="manifest.webmanifest">
 
     <!-- 引入 Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script async src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 Google Fonts 思源黑體 -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 
@@ -159,6 +159,31 @@
             to { background-position: -80% 0; }
         }
     </style>
+<style id="slowfix-critical">
+/* 慢網路關鍵 CSS：Tailwind 到達前先讓標題畫面版面正確（rem 數值對齊 Tailwind 預設尺度，載入後由 Tailwind 接管） */
+main{width:100%;max-width:36rem;margin-left:auto;margin-right:auto;padding-top:.625rem;padding-left:.875rem;padding-right:.875rem;box-sizing:border-box}
+#screen-start .warm-card{border-radius:1.5rem;padding:1.25rem;text-align:center;position:relative;overflow:hidden}
+#screen-start .warm-card>img{display:none}
+#screen-start img[alt="紫絲帶・防暴守護"]{width:4rem;height:4rem;object-fit:cover;border-radius:1rem}
+#screen-start h1{font-size:1.5rem;line-height:1.375;font-weight:900;margin:0}
+#screen-start .font-black{font-weight:900}
+#screen-start .text-center{text-align:center}
+#screen-start .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-bottom:1.25rem}
+#screen-start .grid>div{background:#fff;border:1px solid #ddd6fe;border-radius:1rem;padding:.625rem}
+#screen-start .text-xl{font-size:1.25rem;line-height:1.75rem}
+#screen-start .text-sm{font-size:.875rem;line-height:1.25rem}
+#screen-start .text-xs{font-size:.75rem;line-height:1rem}
+#go-setup-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:1rem;border:0;border-radius:1rem;background:#7c3aed;color:#fff;font-weight:900;font-size:1rem;cursor:pointer;font-family:inherit}
+#home-install-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:48px;padding:.625rem 1rem;border-radius:1rem;background:#f5f3ff;border:2px solid rgba(139,92,246,.7);color:#4c1d95;font-weight:900;cursor:pointer;font-family:inherit}
+</style>
+<script>
+/* 慢網路 stub：主程式下載完成前先定義同名函式顯示提示，主 script 的函式宣告載入後自動覆蓋 */
+function __slowStub(){var d=document.getElementById('__slowToast');if(!d){d=document.createElement('div');d.id='__slowToast';d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(46,16,101,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:17px;z-index:9999;white-space:nowrap';d.textContent='遊戲下載中，請稍候…';document.body.appendChild(d);}d.style.display='block';clearTimeout(window.__slowT);window.__slowT=setTimeout(function(){d.style.display='none';},2500);}
+function goToSetupScreen(){__slowStub();}
+function triggerOneClickInstall(){__slowStub();}
+function confirmReturnHome(){__slowStub();}
+function toggleSound(){__slowStub();}
+</script>
 </head>
 <body class="flex flex-col justify-between selection:bg-violet-200 selection:text-violet-900">
 
