@@ -1,5 +1,5 @@
 // 守護者聯盟：溫暖社區大冒險 — 離線快取
-const CACHE_NAME = 'guardian-senior-v7';
+const CACHE_NAME = 'guardian-senior-v8';
 const NAV_TIMEOUT_MS = 2500;
 const NAV_NOCACHE_TIMEOUT_MS = 20000;
 const FALLBACK_HTML = '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>fallback</title></head>'
@@ -20,10 +20,7 @@ const CORE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(async (cache) => { await cache.addAll(CORE_ASSETS); // 外部 CDN 一併預快取，離線首次開啟版面才不會跑掉（失敗不影響安裝）
-        try { await cache.add('https://cdn.tailwindcss.com'); } catch (e) {}
-        try { await cache.add('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap'); } catch (e) {}
-      })
+      .then((cache) => cache.addAll(CORE_ASSETS)) // 樣式全內嵌於 index.html，無外部 CDN 需預快取
       .then(() => self.skipWaiting())
   );
 });
@@ -74,7 +71,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 靜態資源（含 Tailwind CDN、Google Fonts）：快取優先，背景更新
+  // 靜態資源：快取優先，背景更新
   event.respondWith(
     caches.match(request).then((cached) => {
       const network = fetch(request)
